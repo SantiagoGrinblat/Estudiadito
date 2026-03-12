@@ -1,0 +1,1055 @@
+[
+  {
+    "id": 1,
+    "text": "¿Cuál es la definición más precisa de un Sistema Operativo?",
+    "options": [
+      "Un programa que solo gestiona la memoria RAM",
+      "Un programa que únicamente ejecuta aplicaciones de usuario",
+      "Un conjunto de drivers para controlar el hardware",
+      "Un programa que controla la ejecución de aplicaciones y actúa como interfaz entre las aplicaciones y el hardware"
+    ],
+    "correctAnswer": "Un programa que controla la ejecución de aplicaciones y actúa como interfaz entre las aplicaciones y el hardware",
+    "explanation": "Un Sistema Operativo es ante todo un programa que permite controlar la ejecución de aplicaciones, actuando como interfaz entre las aplicaciones y el hardware de la computadora. Realiza dos funciones principales que en principio no están relacionadas entre sí:\n\n1) Extender la funcionalidad de la máquina (máquina extendida): presenta al usuario una máquina virtual más fácil de programar que el hardware real, proporcionando servicios mediante llamadas al sistema.\n\n2) Administrar los recursos de la máquina: gestiona de forma ordenada y controlada el procesador, la memoria, los discos, las interfaces de red y demás dispositivos entre los programas que compiten por su uso.",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 2,
+    "text": "¿Qué significa que el Sistema Operativo actúa como 'máquina extendida'?",
+    "options": [
+      "Que presenta al usuario una máquina virtual más fácil de programar que el hardware subyacente",
+      "Que amplía físicamente la memoria RAM del equipo",
+      "Que extiende la vida útil del hardware",
+      "Que conecta varias computadoras en red"
+    ],
+    "correctAnswer": "Que presenta al usuario una máquina virtual más fácil de programar que el hardware subyacente",
+    "explanation": "Desde el punto de vista del programador, sería muy complejo desarrollar software usando instrucciones en lenguaje máquina de cada arquitectura. Si por cada programa hubiera que implementar rutinas para lectura/escritura de disco o memoria, la programación sería extremadamente tediosa, además de que estas instrucciones son dependientes de la arquitectura y cambian máquina a máquina.\n\nPor eso, el SO presenta al usuario el equivalente de una máquina extendida o máquina virtual, más fácil de programar que el hardware real. Lo logra proporcionando servicios que los programas obtienen usando instrucciones especiales llamadas 'llamadas al sistema' (system calls). Esta es la visión 'top-down' del sistema operativo.",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 3,
+    "text": "¿Cuáles son los 3 objetivos principales de un Sistema Operativo?",
+    "options": [
+      "Velocidad, seguridad y conectividad",
+      "Ejecutar programas, guardar archivos y conectarse a internet",
+      "Facilidad de uso, gestionar los recursos y capacidad para evolucionar",
+      "Instalar aplicaciones, gestionar usuarios y hacer backups"
+    ],
+    "correctAnswer": "Facilidad de uso, gestionar los recursos y capacidad para evolucionar",
+    "explanation": "Según el material de estudio, un Sistema Operativo posee 3 objetivos fundamentales:\n\n1) Facilidad de uso: el SO organiza el hardware y software en capas jerárquicas, de modo que el usuario final no tenga que preocuparse por detalles del hardware. Los programadores usan bibliotecas del SO para controlar el hardware sin necesidad de escribir instrucciones en código máquina.\n\n2) Gestionar los recursos: administra y controla todos los recursos de la computadora (procesador, memoria, disco, dispositivos de E/S) determinando cuánto tiempo y espacio se asigna a cada programa o proceso.\n\n3) Capacidad para evolucionar: el SO debe poder actualizarse con el tiempo para soportar nuevo hardware, agregar nuevos servicios, mejorar los existentes y corregir errores.",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 4,
+    "text": "¿Cómo se comparte un recurso 'en el tiempo' según la administración de recursos del SO?",
+    "options": [
+      "El recurso se divide físicamente en partes iguales para cada proceso",
+      "Los procesos usan el recurso por turnos, uno a la vez",
+      "Todos los procesos usan el recurso simultáneamente",
+      "El recurso se copia para cada proceso que lo necesite"
+    ],
+    "correctAnswer": "Los procesos usan el recurso por turnos, uno a la vez",
+    "explanation": "La administración de recursos implica que los recursos se comparten de dos maneras: en tiempo y en espacio.\n\nCuando un recurso se comparte 'en el tiempo', los procesos o usuarios que lo solicitan deben usarlo por turnos. Un ejemplo claro es el CPU: varios procesos pueden necesitarlo al mismo tiempo, pero solo uno puede usarlo en cada instante. El SO es responsable de asignar los turnos para que cada proceso pueda utilizar el recurso de manera ordenada.\n\nPor otra parte, recursos como la memoria o el disco se comparten 'en el espacio': pueden fraccionarse y asignarse por partes a distintos procesos. El SO asigna las direcciones de memoria o los bloques de disco a cada proceso que los requiera.",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 5,
+    "text": "¿Qué caracterizaba al 'Procesamiento en Serie' (primera generación de SO)?",
+    "options": [
+      "Los programas se ejecutaban en paralelo usando múltiples procesadores",
+      "El programador interactuaba directamente con el hardware, sin sistema operativo, y los programas se ejecutaban uno tras otro",
+      "Existía un sistema operativo básico que gestionaba los turnos de ejecución",
+      "Se usaban interfaces gráficas para ingresar los programas"
+    ],
+    "correctAnswer": "El programador interactuaba directamente con el hardware, sin sistema operativo, y los programas se ejecutaban uno tras otro",
+    "explanation": "Desde los años 40 hasta mediados de los 50, no existía ningún sistema operativo. Los programas se escribían en código máquina y se cargaban a través de tarjetas perforadas. Si el programa terminaba normalmente, el resultado se veía en la impresora; si había un error, el programador examinaba directamente los registros del procesador y la memoria.\n\nEste sistema tenía dos grandes problemas:\n1) Planificación manual: se reservaba tiempo de procesamiento en una planilla, lo que generaba desperdicio si el programa terminaba antes o falta de tiempo si tardaba más.\n2) Tiempo de configuración: cada vez que se ejecutaba un programa, el programador debía cargar manualmente el compilador, el programa y los datos, lo que consumía tiempo considerable.\n\nSe llamó 'procesamiento en serie' porque los programas se ejecutaban uno detrás del otro.",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 6,
+    "text": "¿Qué innovación introdujeron los 'Sistemas en Lotes' (segunda generación)?",
+    "options": [
+      "La interfaz gráfica de usuario",
+      "La ejecución paralela de múltiples programas",
+      "Un software llamado monitor o supervisor que cargaba y ejecutaba los programas automáticamente",
+      "La conexión de múltiples terminales a una misma computadora"
+    ],
+    "correctAnswer": "Un software llamado monitor o supervisor que cargaba y ejecutaba los programas automáticamente",
+    "explanation": "A mediados de los años 50, con el surgimiento del transistor, las computadoras se volvieron más confiables. Para resolver los problemas del procesamiento en serie, se desarrolló el concepto de sistema operativo en lotes, cuya idea central era el uso de una pieza de software llamada 'monitor' o 'supervisor'.\n\nEl monitor era el encargado de cargar y ejecutar los programas automáticamente a medida que iban terminando. El proceso funcionaba así:\n1) Los programas se pasaban de tarjetas perforadas a una cinta magnética.\n2) Esa cinta se llevaba a la máquina donde residía el sistema monitor.\n3) El monitor cargaba y ejecutaba cada programa de la cinta magnética.\n4) Los resultados se grababan en otra cinta para su posterior impresión.\n\nEl monitor se considera el ancestro del sistema operativo moderno. Una porción de él siempre permanecía en memoria (la parte 'residente'), mientras que el resto se cargaba según necesidad.",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 7,
+    "text": "¿Qué es la multiprogramación y por qué surgió?",
+    "options": [
+      "Surgió para aprovechar el tiempo ocioso del CPU causado por las operaciones de E/S, ejecutando varios programas en memoria al mismo tiempo",
+      "Surgió para poder ejecutar programas escritos en múltiples lenguajes",
+      "Surgió para conectar varias computadoras entre sí",
+      "Surgió para permitir que múltiples programadores trabajen en el mismo código"
+    ],
+    "correctAnswer": "Surgió para aprovechar el tiempo ocioso del CPU causado por las operaciones de E/S, ejecutando varios programas en memoria al mismo tiempo",
+    "explanation": "El principio detrás de la multiprogramación es que el procesador se encuentra frecuentemente ocioso. Este tiempo ocioso se debe principalmente a las operaciones de entrada/salida (E/S): lecturas y escrituras en disco, etc.\n\nPor ejemplo, un programa que lee un registro (15µs), ejecuta 100 operaciones (1µs) y escribe un registro (15µs) ocupa el CPU solo 1 de cada 31 microsegundos, dejándolo ocioso aproximadamente el 96% del tiempo.\n\nLa solución fue cargar más de un programa en memoria al mismo tiempo (junto al SO). Cuando el programa 'A' realiza una operación de E/S y debe esperar, el SO asigna el control del procesador al programa 'B', y viceversa. Así se aprovecha el tiempo que antes se desperdiciaba.\n\nLos sistemas multiprogramados requieren dos características de hardware: Interrupciones de E/S y DMA (acceso directo a memoria).",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 8,
+    "text": "¿En qué se diferencia el 'tiempo compartido' (time sharing) de la multiprogramación?",
+    "options": [
+      "El tiempo compartido usa más memoria que la multiprogramación",
+      "No hay diferencia, son el mismo concepto",
+      "El tiempo compartido es más lento que la multiprogramación",
+      "La multiprogramación gestiona múltiples programas, mientras que el tiempo compartido gestiona múltiples usuarios interactivos usando pequeños intervalos de tiempo"
+    ],
+    "correctAnswer": "La multiprogramación gestiona múltiples programas, mientras que el tiempo compartido gestiona múltiples usuarios interactivos usando pequeños intervalos de tiempo",
+    "explanation": "Aunque son conceptos similares, existe una diferencia clave:\n\nMultiprogramación: gestiona múltiples programas en memoria para aprovechar el tiempo ocioso del CPU durante operaciones de E/S. El enfoque es la eficiencia del procesador.\n\nTiempo compartido (time sharing): es una extensión de la multiprogramación orientada a gestionar múltiples usuarios interactivos. Los sistemas entrelazan la ejecución de los programas usando pequeños intervalos de tiempo. Si hay 'n' usuarios activos, cada uno usa en promedio 1/n de la capacidad de procesamiento.\n\nEsta técnica funciona gracias a que los humanos reaccionamos mucho más lento que la velocidad de respuesta de las máquinas, por lo que cada usuario siente que tiene la computadora para sí solo.\n\nEn los años 60, los usuarios se conectaban desde terminales a una computadora central que podía ocupar toda una habitación, ya que las computadoras personales aún no existían.",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 9,
+    "text": "¿Qué es un proceso en el contexto de los Sistemas Operativos?",
+    "options": [
+      "Un archivo guardado en el disco rígido",
+      "Una instrucción individual del procesador",
+      "Un programa en ejecución con su espacio de direcciones de memoria, instrucciones, datos y contexto de ejecución",
+      "Un controlador de dispositivo de hardware"
+    ],
+    "correctAnswer": "Un programa en ejecución con su espacio de direcciones de memoria, instrucciones, datos y contexto de ejecución",
+    "explanation": "Un proceso es una unidad de actividad caracterizada por un solo hilo secuencial de ejecución, un estado actual y un conjunto de recursos del sistema asociados. En otras palabras, es un programa en ejecución.\n\nCada proceso tiene asociado:\n- Un espacio de direcciones de memoria (address space) que puede leer y escribir, conteniendo las instrucciones, datos y pila de ejecución (stack).\n- Registros del procesador asociados: PC (program counter), SP (stack pointer), entre otros.\n\nCada proceso está formado por 3 componentes:\n1) Instrucciones: el código del programa.\n2) Datos: las variables y datos que usa el programa.\n3) Contexto de ejecución: el conjunto de datos que usa el SO junto al procesador para gestionar el proceso (registros PC, IR, PSW). Esta información está separada del proceso porque contiene datos que el proceso no debe manipular, como el modo de ejecución.\n\nEn sistemas multiprogramados, cuando un proceso se suspende temporalmente, toda su información se guarda en la 'tabla de procesos' (process table) para poder reanudarlo exactamente en el mismo estado.",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 10,
+    "text": "¿Cuál es la diferencia entre el 'modo usuario' y el 'modo kernel'?",
+    "options": [
+      "El modo usuario tiene más privilegios que el modo kernel",
+      "No hay diferencia práctica entre ambos modos",
+      "El modo kernel es el modo privilegiado en que ejecuta el SO, con acceso a instrucciones restringidas; el modo usuario es el modo con menos privilegios para los programas de usuario",
+      "El modo usuario solo existe en sistemas con interfaz gráfica"
+    ],
+    "correctAnswer": "El modo kernel es el modo privilegiado en que ejecuta el SO, con acceso a instrucciones restringidas; el modo usuario es el modo con menos privilegios para los programas de usuario",
+    "explanation": "Los modos de ejecución surgieron de los conceptos de instrucciones privilegiadas y protección de memoria en los sistemas en lotes:\n\nModo kernel (modo núcleo): es el modo privilegiado en el que ejecuta el sistema operativo. Tiene acceso a todas las instrucciones del procesador, incluyendo las instrucciones privilegiadas (aquellas que pueden generar fallos o acceder a recursos compartidos). También accede a los registros de control y estado del procesador.\n\nModo usuario: es el modo con menor privilegio en el que ejecutan los programas de usuario. No puede ejecutar instrucciones privilegiadas ni acceder directamente a los registros de control del procesador.\n\nCuando un programa de usuario necesita un servicio del sistema operativo (como leer un archivo), debe realizar una llamada al sistema (system call), que transfiere el control al SO en modo kernel. Una vez que el SO completa la tarea, devuelve el control al programa de usuario en modo usuario.",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 11,
+    "text": "¿Qué es una interrupción y cuántos tipos existen?",
+    "options": [
+      "Es un mecanismo para interrumpir la ejecución normal del procesador; existen 4 tipos: de programa, de E/S, por temporizador y por fallo de hardware",
+      "Es cuando el sistema operativo se apaga; existen 2 tipos",
+      "Es un error del programador; existen 3 tipos",
+      "Es una llamada al sistema; existe solo 1 tipo"
+    ],
+    "correctAnswer": "Es un mecanismo para interrumpir la ejecución normal del procesador; existen 4 tipos: de programa, de E/S, por temporizador y por fallo de hardware",
+    "explanation": "Una interrupción es un mecanismo mediante el cual se puede interrumpir la ejecución normal del procesador. Las interrupciones permiten realizar un uso más eficiente del procesador, como vimos al describir la multiprogramación.\n\nExisten 4 tipos de interrupciones:\n\n1) De programa: se producen como resultado de la ejecución de una instrucción. Ejemplos: desbordamiento aritmético, división por cero, referenciar memoria fuera del espacio del programa, intento de apertura/lectura de un archivo.\n\n2) De E/S: generada por un controlador de E/S para indicar la finalización de una operación de entrada/salida.\n\n3) Por temporizador: permite al sistema operativo realizar ciertas funciones de forma regular y evita que un programa de usuario monopolice el sistema.\n\n4) Por fallo de hardware: generada cuando ocurre un problema físico en el hardware.\n\nGracias a las interrupciones, los programas de usuario no deben preocuparse por implementar el manejo de estas situaciones, ya que las rutinas de manejo de interrupciones son parte del sistema operativo.",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 12,
+    "text": "¿Cuál es la diferencia entre E/S programada, E/S por interrupciones y DMA?",
+    "options": [
+      "Solo se diferencian en la velocidad de transferencia",
+      "Son tres nombres distintos para el mismo proceso",
+      "La E/S programada es la más moderna y eficiente de las tres",
+      "La E/S programada mantiene el CPU esperando; la E/S por interrupciones libera el CPU durante la operación; DMA transfiere datos directamente en memoria sin intervención del CPU durante la transferencia"
+    ],
+    "correctAnswer": "La E/S programada mantiene el CPU esperando; la E/S por interrupciones libera el CPU durante la operación; DMA transfiere datos directamente en memoria sin intervención del CPU durante la transferencia",
+    "explanation": "Existen 3 técnicas para el manejo de E/S, cada una más eficiente que la anterior:\n\n1) E/S programada: el procesador es responsable de extraer/almacenar los datos. El mayor problema es que el proceso permanece en un bucle de comprobación constante hasta que finaliza la operación (busy waiting). El procesador queda acoplado e innecesariamente ocupado.\n\n2) E/S por interrupciones: representa una mejora porque el procesador no está todo el tiempo consultando si la operación terminó. El módulo de E/S genera una interrupción al procesador cuando los datos están listos. Sin embargo, todavía consume tiempo del procesador porque sí o sí interviene para transferir los datos.\n\n3) DMA (Acceso Directo a Memoria): conveniente para grandes volúmenes de datos. El procesador delega la transferencia al módulo DMA indicándole: tipo de operación, dispositivo involucrado, posición inicial de memoria y cantidad de palabras. Luego el procesador sigue ejecutando otro programa. El módulo DMA transfiere los datos directamente entre el dispositivo y la memoria sin usar el procesador, que solo interviene al inicio y al final de toda la operación.",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 13,
+    "text": "¿Cuáles son los 5 pilares sobre los que se basa el desarrollo de un Sistema Operativo?",
+    "options": [
+      "Velocidad, memoria, almacenamiento, red y seguridad",
+      "Kernel, shell, drivers, sistema de archivos y red",
+      "Procesos, gestión de almacenamiento, protección y seguridad, planificación y gestión de recursos, y estructura del sistema",
+      "CPU, RAM, disco, teclado y pantalla"
+    ],
+    "correctAnswer": "Procesos, gestión de almacenamiento, protección y seguridad, planificación y gestión de recursos, y estructura del sistema",
+    "explanation": "Los 5 conceptos fundamentales en los que se basa el desarrollo de un Sistema Operativo son:\n\n1) Procesos: gestión de los programas en ejecución, incluyendo su creación, suspensión, reanudación y terminación. Incluye el manejo de la tabla de procesos.\n\n2) Gestión de almacenamiento: manejo de la memoria principal y secundaria. Incluye aislamiento de procesos, asignación automática, programación modular, control de acceso y almacenamiento a largo plazo (archivos).\n\n3) Protección y seguridad de la información: garantiza disponibilidad (protección frente a interrupciones), confidencialidad (proteger datos de accesos no autorizados), integridad (proteger modificaciones no autorizadas) y autenticidad (verificar identidad de usuarios).\n\n4) Planificación y gestión de los recursos: administración equitativa y eficiente del procesador, memoria y dispositivos de E/S mediante colas de prioridad a corto y largo plazo.\n\n5) Estructura del sistema: organización modular con interfaces bien definidas y estructura jerárquica en niveles para facilitar el desarrollo, mantenimiento y evolución del SO.",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 14,
+    "text": "¿Qué es la memoria virtual?",
+    "options": [
+      "Es un concepto que permite a los programas direccionar la memoria desde un punto de vista lógico, sin importar la cantidad de memoria física disponible",
+      "Es la memoria RAM adicional que se compra para la computadora",
+      "Es la memoria de la tarjeta gráfica",
+      "Es la memoria que usa el sistema operativo exclusivamente"
+    ],
+    "correctAnswer": "Es un concepto que permite a los programas direccionar la memoria desde un punto de vista lógico, sin importar la cantidad de memoria física disponible",
+    "explanation": "La memoria virtual es un concepto que permite a los programas direccionar la memoria desde un punto de vista lógico, es decir, sin importar la cantidad de memoria principal (RAM) disponible.\n\nFue concebida para mantener múltiples trabajos en memoria al mismo tiempo (multiprogramación). Con la multiprogramación, surgió el sistema de paginación: la memoria se fracciona en bloques de tamaño fijo llamados 'páginas'. Un programa puede ocupar varias páginas y, cuando se necesita espacio, no es necesario reemplazar todo un programa sino solo algunas páginas.\n\nLas direcciones de memoria se forman con: número de página + desplazamiento dentro de la página.\n\n¿Qué pasa cuando el programa necesita una página que fue enviada a disco? Esto se llama 'page fault' o fallo de página. El SO busca la instrucción o dato en las páginas cargadas en RAM; si no lo encuentra, dispara un mecanismo para traer las páginas necesarias del disco, reemplazando otras páginas existentes en memoria.",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 15,
+    "text": "¿Qué es el Shell en un Sistema Operativo?",
+    "options": [
+      "Es el núcleo central del sistema operativo",
+      "Es el gestor de memoria del SO",
+      "Es un intérprete de comandos que actúa como interfaz principal entre el usuario y el sistema operativo",
+      "Es el programa encargado de gestionar los archivos del disco"
+    ],
+    "correctAnswer": "Es un intérprete de comandos que actúa como interfaz principal entre el usuario y el sistema operativo",
+    "explanation": "El Shell es un intérprete de comandos; es la interfaz principal entre un usuario en su terminal y el sistema operativo, a menos que el usuario utilice una interfaz gráfica (GUI).\n\nImportante: el shell NO es parte del sistema operativo, aunque es importante y útil. Tampoco lo son los editores, compiladores, ensambladores ni enlazadores.\n\nExisten muchos shells: sh, csh, ksh, bash, entre otros. Cuando un usuario inicia sesión, se inicia un shell. Al escribir un comando (por ejemplo, 'date'), el shell crea un proceso hijo y ejecuta el programa como hijo. Mientras se ejecuta el proceso hijo, el shell espera a que termine y luego vuelve a mostrar el indicador para aceptar el siguiente comando.\n\nLa mayoría de los sistemas operativos modernos usan una GUI (Interfaz Gráfica de Usuario). De hecho, la GUI es simplemente un programa que se ejecuta sobre el sistema operativo, de manera similar a un shell.",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 16,
+    "text": "¿Cuáles son los 5 diseños de sistemas operativos descritos en la Unidad 1?",
+    "options": [
+      "Windows, Linux, macOS, Android e iOS",
+      "Serie, lotes, multiprogramado, tiempo compartido y distribuido",
+      "Centralizado, distribuido, en red, embebido y de tiempo real",
+      "Monolítico, en capas, microkernel, cliente-servidor y máquina virtual / exokernel"
+    ],
+    "correctAnswer": "Monolítico, en capas, microkernel, cliente-servidor y máquina virtual / exokernel",
+    "explanation": "Los 5 diseños de sistemas operativos son:\n\n1) Monolítico: el SO está escrito como una colección de procedimientos donde cada uno puede llamar a cualquier otro. Todo se compila y vincula en un único archivo. No hay ocultamiento de información entre procedimientos.\n\n2) En capas: generalización del monolítico donde cada capa se construye sobre la anterior. Ejemplo: sistema THE de Dijkstra con 6 capas (desde gestión de procesos hasta el shell del usuario).\n\n3) Microkernel: solo un pequeño núcleo ejecuta en modo kernel; el resto (drivers, sistema de archivos) ejecuta como procesos de usuario. Un error en un componente no derriba todo el sistema. Usado en sistemas de misión crítica.\n\n4) Cliente-Servidor: distingue entre procesos 'servidor' (que proveen servicios) y procesos 'cliente' (que los usan). La comunicación se realiza mediante mensajes.\n\n5) Máquina Virtual / Exokernel: la máquina virtual (como VM/370) proporciona copias exactas del hardware real, permitiendo ejecutar diferentes SO en cada máquina virtual. El exokernel en cambio particiona los recursos reales entre las máquinas virtuales sin necesidad de mapeo adicional.",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 17,
+    "text": "¿Qué ventaja principal tiene el diseño Microkernel sobre el diseño Monolítico?",
+    "options": [
+      "El microkernel es más rápido que el monolítico en todos los casos",
+      "El microkernel ocupa menos espacio en disco",
+      "En el microkernel, un error en un componente (como un driver) solo bloquea ese componente y no todo el sistema",
+      "El microkernel permite ejecutar más programas al mismo tiempo"
+    ],
+    "correctAnswer": "En el microkernel, un error en un componente (como un driver) solo bloquea ese componente y no todo el sistema",
+    "explanation": "La diferencia clave entre ambos diseños está en la confiabilidad y el impacto de los errores:\n\nSistema Monolítico: todos los controladores de dispositivos y servicios están dentro del kernel. Un error en cualquier parte (por ejemplo, un controlador de audio defectuoso que referencia una dirección de memoria no válida) puede hacer que todo el sistema se detenga instantáneamente.\n\nMicrokernel: divide el sistema operativo en módulos pequeños y bien definidos. Solo el microkernel ejecuta en modo kernel; los drivers, sistema de archivos y demás servicios ejecutan como procesos de usuario con menos privilegios. Un error en uno de estos componentes solo bloquea ese componente, pero no todo el sistema.\n\nPor esta razón, el diseño microkernel es especialmente común en sistemas de tiempo real, industrial, aviónica y aplicaciones militares con requisitos de alta confiabilidad. Ejemplos de microkernels conocidos: Integrity, K42, L4, PikeOS, QNX, Symbian y MINIX 3.",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 18,
+    "text": "¿Qué son las 'llamadas al sistema' (system calls)?",
+    "options": [
+      "Son instrucciones especiales que los programas usan para solicitar servicios al sistema operativo",
+      "Son llamadas telefónicas entre servidores",
+      "Son errores que genera el sistema operativo",
+      "Son los comandos que escribe el usuario en la terminal"
+    ],
+    "correctAnswer": "Son instrucciones especiales que los programas usan para solicitar servicios al sistema operativo",
+    "explanation": "Las llamadas al sistema (system calls) son la interfaz entre los programas de usuario y el sistema operativo. Son instrucciones especiales que permiten a los programas solicitar servicios del SO.\n\nCuando un proceso está ejecutando en modo usuario y necesita un servicio del sistema (como leer datos de un archivo), no puede acceder directamente al hardware. En cambio, debe ejecutar una instrucción de system call que transfiere el control al sistema operativo en modo kernel. El SO lleva a cabo la operación solicitada y devuelve el control al programa.\n\nEjemplos de servicios que se obtienen mediante system calls: crear, escribir, leer y eliminar archivos; solicitar memoria; crear procesos; comunicarse con dispositivos de E/S.\n\nCada sistema operativo dispone de su propio conjunto de system calls que varían de uno a otro, aunque los conceptos subyacentes tienden a ser similares. La función de máquina extendida del SO básicamente consiste en proporcionar estas abstracciones a los programas de usuario.",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 19,
+    "text": "¿Qué responsabilidades tiene el Sistema Operativo respecto a la gestión de almacenamiento?",
+    "options": [
+      "Solo gestionar el espacio libre en el disco",
+      "Únicamente administrar los archivos del usuario",
+      "Aislamiento de procesos, asignación automática, programación modular, protección y control de acceso, y almacenamiento a largo plazo",
+      "Solo asignar memoria RAM a los procesos"
+    ],
+    "correctAnswer": "Aislamiento de procesos, asignación automática, programación modular, protección y control de acceso, y almacenamiento a largo plazo",
+    "explanation": "El SO posee 5 responsabilidades esenciales respecto al almacenamiento:\n\n1) Aislamiento de procesos: evitar que los procesos interfieran en el espacio de memoria de otro proceso. El procesador usa los registros 'base' y 'límite' para verificar que un proceso no lea memoria fuera de su espacio (address space).\n\n2) Asignación y gestión automática: la asignación de memoria debe ser transparente al programador; el SO la gestiona sin que el programador tenga que preocuparse por los detalles.\n\n3) Programación modular: el SO debe dar soporte a la programación modular, permitiendo que los programas se organicen en módulos.\n\n4) Protección y control de acceso: permite que varios usuarios accedan de distintas formas a porciones de la memoria, con los permisos adecuados.\n\n5) Almacenamiento a largo plazo: implementado a través del sistema de archivos (ficheros), permite almacenar información incluso cuando el equipo está apagado. Los SO modernos también implementan directorios para organizar archivos en estructuras jerárquicas.",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 20,
+    "text": "¿Qué aspectos debe garantizar el Sistema Operativo en la planificación y gestión de recursos?",
+    "options": [
+      "Equitatividad, respuesta diferencial y eficiencia",
+      "Rapidez, bajo costo y compatibilidad",
+      "Seguridad, velocidad y disponibilidad",
+      "Portabilidad, escalabilidad y usabilidad"
+    ],
+    "correctAnswer": "Equitatividad, respuesta diferencial y eficiencia",
+    "explanation": "En la planificación y gestión de recursos (procesador, memoria, dispositivos de E/S), el SO debe garantizar tres aspectos fundamentales:\n\n1) Equitatividad: el SO debe garantizar que los procesos tengan un acceso equitativo a los recursos, de modo que ningún proceso sea ignorado indefinidamente.\n\n2) Respuesta diferencial: el SO debe poder discriminar entre procesos y otorgar distintas prioridades a cada uno según su naturaleza o importancia.\n\n3) Eficiencia: el SO debe maximizar la productividad del sistema y minimizar los tiempos de respuesta.\n\nPara cumplir con estos requisitos, el SO utiliza colas de prioridad:\n- Cola a largo plazo: almacena los procesos que ingresaron pero aún no están listos para ejecutar, o que están esperando por algún dispositivo de E/S.\n- Cola a corto plazo: aloja los procesos que están listos para ejecutar. El SO selecciona uno de estos procesos para asignarle el procesador.\n\nEsta planificación es fundamental para que el sistema funcione de manera justa y eficiente con todos los procesos activos.",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 21,
+    "text": "¿Cuáles son los 4 componentes principales de una computadora?",
+    "options": [
+      "CPU, teclado, monitor y disco rígido",
+      "Procesador, RAM, GPU y motherboard",
+      "CPU, caché, BIOS y disco SSD",
+      "Procesador, memoria principal, módulos de E/S y bus del sistema"
+    ],
+    "correctAnswer": "Procesador, memoria principal, módulos de E/S y bus del sistema",
+    "explanation": "Los 4 componentes principales de una computadora son:\n\n1) Procesador (CPU): controla el funcionamiento del computador y realiza las funciones de procesamiento de datos. Cuando hay un solo procesador, se denomina Unidad Central de Proceso (CPU).\n\n2) Memoria principal: almacena datos y programas. Es habitualmente volátil, es decir, cuando se apaga el computador se pierde su contenido. También se la denomina memoria real o memoria primaria. En contraste, la memoria del disco mantiene su contenido aunque se apague el equipo.\n\n3) Módulos de E/S (Entrada/Salida): transfieren datos entre el computador y su entorno externo, que incluye dispositivos de memoria secundaria (discos), equipos de comunicaciones y terminales.\n\n4) Bus del sistema: proporciona comunicación entre los procesadores, la memoria principal y los módulos de E/S.",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 22,
+    "text": "¿Qué función cumple el Bus del sistema en una computadora?",
+    "options": [
+      "Ejecutar instrucciones del procesador",
+      "Almacenar datos de forma permanente",
+      "Proporcionar comunicación entre el procesador, la memoria principal y los módulos de E/S",
+      "Controlar los dispositivos de entrada como el teclado"
+    ],
+    "correctAnswer": "Proporcionar comunicación entre el procesador, la memoria principal y los módulos de E/S",
+    "explanation": "El Bus del sistema es el canal de comunicación que interconecta los componentes principales de la computadora: el procesador (CPU), la memoria principal y los módulos de E/S.\n\nSin el bus del sistema, estos componentes no podrían intercambiar datos ni instrucciones entre sí. Por ejemplo, cuando el procesador necesita leer una instrucción, la solicita a través del bus a la memoria principal; cuando un módulo de E/S termina una operación, notifica al procesador también a través del bus.\n\nLos registros clave del procesador relacionados con este intercambio son:\n- RDIM: Registro de dirección de memoria (indica dónde leer/escribir en memoria)\n- RDAM: Registro de datos de memoria (contiene el dato leído o a escribir)\n- RDI E/S: Registro de dirección de E/S\n- RDA E/S: Registro de datos de E/S",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 23,
+    "text": "¿Cuál es la diferencia entre la memoria principal (RAM) y la memoria secundaria (disco)?",
+    "options": [
+      "La RAM es más lenta que el disco",
+      "No hay diferencia, ambas son igual de rápidas",
+      "La RAM es volátil (pierde datos al apagarse), mientras que el disco mantiene los datos aunque se apague el equipo",
+      "El disco solo almacena el sistema operativo y la RAM almacena los programas del usuario"
+    ],
+    "correctAnswer": "La RAM es volátil (pierde datos al apagarse), mientras que el disco mantiene los datos aunque se apague el equipo",
+    "explanation": "La diferencia fundamental entre ambas memorias es la volatilidad:\n\nMemoria principal (RAM - memoria primaria o memoria real): almacena datos y programas que están siendo utilizados actualmente. Es VOLÁTIL, lo que significa que cuando se apaga el computador, todo su contenido se pierde. Es mucho más rápida que el disco.\n\nMemoria secundaria (disco): almacena datos de forma PERSISTENTE, es decir, su contenido se mantiene incluso cuando se apaga el equipo. Es más lenta que la RAM pero puede almacenar mucho más datos.\n\nEsta diferencia es fundamental para entender conceptos como la memoria virtual y el page fault: cuando la RAM no tiene espacio suficiente, el SO guarda temporalmente páginas de memoria en el disco, pero recuperarlas es más lento por esta razón.",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 24,
+    "text": "¿Qué función cumple el Núcleo (Kernel) dentro de la organización de un Sistema Operativo?",
+    "options": [
+      "Gestionar la interfaz gráfica de usuario",
+      "Controlar los drivers de los dispositivos de hardware",
+      "Gestionar la planificación de hilos, el intercambio de procesos, las interrupciones y la sincronización; es la única parte del SO que no es expulsable ni paginable",
+      "Proporcionar servicios de red al sistema operativo"
+    ],
+    "correctAnswer": "Gestionar la planificación de hilos, el intercambio de procesos, las interrupciones y la sincronización; es la única parte del SO que no es expulsable ni paginable",
+    "explanation": "El Núcleo o Kernel es el componente más fundamental del sistema operativo. Sus responsabilidades incluyen:\n\n- Planificación de hilos: decidir qué hilo de ejecución usa el procesador en cada momento.\n- Intercambio de procesos: gestionar el cambio de contexto entre procesos.\n- Manejo de excepciones e interrupciones: responder a eventos del hardware y del software.\n- Sincronización de multiprocesadores: coordinar el acceso a recursos compartidos.\n\nUna característica clave es que es la ÚNICA parte del sistema operativo que no es expulsable ni paginable, lo que significa que siempre está presente en memoria y nunca puede ser interrumpido o enviado al disco.\n\nLa organización completa del SO incluye además: el Sistema ejecutivo (gestión de memoria, procesos, seguridad), la HAL (capa de abstracción de hardware), los Controladores de dispositivo y la Gestión de ventanas/gráficos.",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 25,
+    "text": "¿Qué es la HAL (Hardware Abstraction Layer) en la organización de un Sistema Operativo?",
+    "options": [
+      "Es una capa que aísla al SO de las diferencias de hardware específicas de cada plataforma, realizando una proyección entre comandos genéricos y los propios del hardware",
+      "Es el núcleo central del sistema operativo",
+      "Es la interfaz gráfica del sistema operativo",
+      "Es el conjunto de drivers para dispositivos de E/S"
+    ],
+    "correctAnswer": "Es una capa que aísla al SO de las diferencias de hardware específicas de cada plataforma, realizando una proyección entre comandos genéricos y los propios del hardware",
+    "explanation": "La HAL (Hardware Abstraction Layer o Capa de Abstracción de Hardware) es un componente de la organización del Sistema Operativo que actúa como intermediario entre el SO y el hardware físico.\n\nSu función principal es realizar una proyección (mapeo) entre comandos y respuestas de hardware genéricos y aquellos que son propios de una plataforma específica. En otras palabras, aísla al sistema operativo de las diferencias de hardware específicas de cada fabricante o arquitectura.\n\nGracias a la HAL, el resto del sistema operativo puede funcionar de manera uniforme sin necesidad de conocer los detalles específicos del hardware subyacente. Por ejemplo, el mismo SO puede funcionar sobre distintos procesadores o placas madre sin necesidad de reescribir el kernel.\n\nLa organización completa del SO tiene estas capas: Hardware → HAL → Núcleo (Kernel) → Sistema ejecutivo → Controladores de dispositivo / Gestión de ventanas.",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 26,
+    "text": "¿Cuál es la diferencia entre un kernel Monolítico y un kernel en Capas?",
+    "options": [
+      "No hay diferencia práctica entre ambos",
+      "El monolítico es más seguro que el de capas",
+      "El de capas ejecuta todo en modo usuario mientras que el monolítico ejecuta en modo kernel",
+      "El monolítico tiene todos los elementos en un único espacio de direcciones compartido; el de capas organiza esos elementos en anillos concéntricos donde cada capa externa debe hacer llamadas al sistema para acceder a la capa interna"
+    ],
+    "correctAnswer": "El monolítico tiene todos los elementos en un único espacio de direcciones compartido; el de capas organiza esos elementos en anillos concéntricos donde cada capa externa debe hacer llamadas al sistema para acceder a la capa interna",
+    "explanation": "Tanto el kernel monolítico como el de capas ejecutan todo en el espacio del kernel, pero se organizan de manera diferente:\n\nKernel Monolítico: es un único proceso donde todos los elementos (gestión de memoria, procesos, drivers, sistema de archivos, etc.) comparten el mismo espacio de direcciones. Todos los procedimientos pueden llamarse entre sí libremente. Es simple pero si un componente falla puede derribar todo el sistema.\n\nKernel en Capas: es una generalización del monolítico, organizado en forma de anillos concéntricos. Los anillos más internos tienen más privilegios que los externos. Cuando un proceso de un anillo externo necesita invocar un proceso de un anillo interno, debe realizar el equivalente a una llamada al sistema. Ejemplo histórico: sistema MULTICS.\n\nKernel Microkernel (para comparar): a diferencia de los dos anteriores, en el microkernel solo unas pocas funciones esenciales ejecutan en el kernel; el resto de los servicios se ejecutan en espacio de usuario como procesos normales.",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 27,
+    "text": "¿Qué es un programa según la definición de la materia?",
+    "options": [
+      "Un proceso en ejecución dentro del sistema operativo",
+      "Un archivo guardado en el disco rígido",
+      "Un conjunto de instrucciones escritas en un lenguaje de programación que una computadora puede interpretar y ejecutar para realizar una tarea específica o resolver un problema",
+      "Una secuencia de bits almacenada en la memoria RAM"
+    ],
+    "correctAnswer": "Un conjunto de instrucciones escritas en un lenguaje de programación que una computadora puede interpretar y ejecutar para realizar una tarea específica o resolver un problema",
+    "explanation": "Un programa es un conjunto de instrucciones escritas en un lenguaje de programación que una computadora puede interpretar y ejecutar para realizar una tarea específica o resolver un problema.\n\nEs importante distinguir entre programa y proceso:\n- Programa: es el código estático, el archivo con las instrucciones almacenado en disco.\n- Proceso: es el programa en ejecución, con su espacio de memoria asignado, sus datos, su contexto de ejecución y los recursos del sistema que está usando.\n\nDicho de otra forma: el mismo programa puede dar origen a múltiples procesos si se ejecuta varias veces simultáneamente. Cada ejecución genera un proceso distinto con su propio espacio de direcciones y contexto, aunque todos compartan el mismo código fuente.",
+    "category": "Sistemas Operativos"
+  },
+  {
+    "id": 28,
+    "text": "¿Qué es programar?",
+    "options": [
+      "Planificar y preparar de antemano las actividades para llevar a cabo una tarea o resolución de problemas",
+      "Escribir código en un lenguaje de programación",
+      "Ejecutar un programa en una computadora",
+      "Diseñar interfaces gráficas para el usuario"
+    ],
+    "correctAnswer": "Planificar y preparar de antemano las actividades para llevar a cabo una tarea o resolución de problemas",
+    "explanation": "Programar no se limita solo a escribir código. Según la unidad, programar es planificar, es decir, preparar de antemano las actividades que se van a desarrollar para llevar a cabo una tarea o resolución de problemas. Esto implica pensar antes de escribir una sola línea de código.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 29,
+    "text": "¿Qué es un problema en el contexto de la programación?",
+    "options": [
+      "Un error en el código de un programa",
+      "Una falla en el hardware de la computadora",
+      "Un conflicto entre dos programas que se ejecutan al mismo tiempo",
+      "El planteo de una situación a resolver mediante la aplicación de algún método"
+    ],
+    "correctAnswer": "El planteo de una situación a resolver mediante la aplicación de algún método",
+    "explanation": "En el contexto de la programación, un problema se define como el planteo de una situación a resolver mediante la aplicación de algún método. No se trata de un error de código ni de una falla de hardware, sino de una situación que necesita ser resuelta de forma sistemática.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 30,
+    "text": "¿Cuál es el primer paso para la resolución de un problema?",
+    "options": [
+      "Diseñar el algoritmo",
+      "Codificar la solución",
+      "Comprender el problema",
+      "Verificar la solución"
+    ],
+    "correctAnswer": "Comprender el problema",
+    "explanation": "El primer paso es comprender el problema. Aunque parezca una obviedad, no siempre se realiza correctamente. No se puede hallar la solución de algo que no comprendemos. En este paso debemos leer el enunciado las veces que sean necesarias hasta asegurarnos de entender cuál es el problema planteado. Los 5 pasos en orden son: Comprender → Analizar → Diseñar el algoritmo → Codificar → Verificar.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 31,
+    "text": "¿Cuántos pasos tiene el proceso de resolución de un problema con una computadora?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "correctAnswer": "5",
+    "explanation": "El proceso de resolución de un problema consta de 5 pasos: 1) Comprender el problema, 2) Analizar el problema, 3) Diseñar el algoritmo, 4) Codificar, 5) Verificar la solución. Cada paso es importante y depende del anterior para funcionar correctamente.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 32,
+    "text": "Al analizar un problema, ¿qué pregunta nos ayuda a identificar el objetivo?",
+    "options": [
+      "¿Cómo voy a resolver el problema?",
+      "¿Qué lenguaje de programación voy a usar?",
+      "¿Qué quiero obtener?",
+      "¿Cuánto tiempo tengo para resolverlo?"
+    ],
+    "correctAnswer": "¿Qué quiero obtener?",
+    "explanation": "La primera pregunta que debemos hacernos al analizar un problema es '¿Qué quiero obtener?'. La respuesta nos conduce a identificar el objetivo del problema. Es importante notar que el objetivo nos dice el QUÉ, pero no el CÓMO resolver el problema. Por ejemplo, si el problema es 'ir a Mar del Plata', el objetivo es 'llegar a Mar del Plata', no el medio de transporte a usar.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 33,
+    "text": "¿Qué es un dato de tipo Constante?",
+    "options": [
+      "Un dato cuyo valor no cambia durante la resolución del problema",
+      "Un dato que siempre vale cero",
+      "Un dato que el usuario ingresa por teclado",
+      "Un dato que cambia en cada ejecución del programa"
+    ],
+    "correctAnswer": "Un dato cuyo valor no cambia durante la resolución del problema",
+    "explanation": "Un dato se clasifica como Constante cuando su valor NO cambia durante la resolución del problema. En cambio, si el valor puede variar, se clasifica como Variable. Por ejemplo, si en un problema de notas la cantidad de parciales siempre es 2, ese dato sería una Constante (como CANTIDAD_EXAMENES = 2 en el ejemplo del PDF).",
+    "category": "Programación 1"
+  },
+  {
+    "id": 34,
+    "text": "¿Qué tipo de dato usarías para guardar el nombre de un alumno?",
+    "options": [
+      "Entero (Integer)",
+      "Lógico (Boolean)",
+      "Cadena (String)",
+      "Real (Float)"
+    ],
+    "correctAnswer": "Cadena (String)",
+    "explanation": "El tipo Cadena (String) se utiliza para representar un conjunto de caracteres, como palabras o frases. El nombre de un alumno es texto, por lo tanto corresponde al tipo Cadena. Los otros tipos son: Entero para números enteros, Real para números con decimales, Lógico para Verdadero/Falso, y Caracter para un solo símbolo.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 35,
+    "text": "¿Qué tipo de dato puede almacenar únicamente los valores Verdadero o Falso?",
+    "options": [
+      "Entero (Integer)",
+      "Caracter (Character)",
+      "Cadena (String)",
+      "Lógico (Boolean)"
+    ],
+    "correctAnswer": "Lógico (Boolean)",
+    "explanation": "El tipo de dato Lógico (Boolean) solo puede tomar dos valores posibles: Verdadero o Falso. Es muy útil para representar condiciones o resultados de comparaciones. En el ejemplo del PDF, el resultado 'alumno_aprobado' es de tipo Lógico porque solo puede ser VERDADERO (aprobó) o FALSO (no aprobó).",
+    "category": "Programación 1"
+  },
+  {
+    "id": 36,
+    "text": "¿Qué tipo de dato usarías para almacenar la nota de un parcial que puede tener decimales?",
+    "options": [
+      "Entero (Integer)",
+      "Cadena (String)",
+      "Real (Float)",
+      "Caracter (Character)"
+    ],
+    "correctAnswer": "Real (Float)",
+    "explanation": "El tipo Real (Float) se usa para representar números reales, es decir, números que pueden tener parte decimal (como 7.5, 8.3, etc.). Si una nota puede ser, por ejemplo, 6.75, necesitamos usar Real. Si solo fueran números enteros (1, 2, 3...) podríamos usar Integer, pero para notas con decimales, Real es el correcto.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 37,
+    "text": "¿Qué son las precondiciones de un problema?",
+    "options": [
+      "Las restricciones que indican qué valores válidos pueden tomar los datos de entrada de tipo Variable",
+      "Las condiciones que debe cumplir la salida del programa",
+      "Los pasos previos a instalar el programa",
+      "Las condiciones del hardware necesarias para ejecutar el programa"
+    ],
+    "correctAnswer": "Las restricciones que indican qué valores válidos pueden tomar los datos de entrada de tipo Variable",
+    "explanation": "Las precondiciones indican qué valores pueden tomar los datos de entrada de tipo Variable para considerarse válidos. Imponen una restricción sobre los valores definidos por el tipo de dato. Por ejemplo, si notaParcial1 es de tipo Real, la precondición podría ser: notaParcial1 > 0 Y notaParcial1 <= 10, lo que significa que solo se aceptan valores entre 1 y 10.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 38,
+    "text": "¿Para qué sirve el lote de datos de prueba?",
+    "options": [
+      "Para instalar el programa en la computadora",
+      "Para definir el objetivo del problema",
+      "Para verificar si la solución diseñada produce la salida correcta",
+      "Para elegir el lenguaje de programación a utilizar"
+    ],
+    "correctAnswer": "Para verificar si la solución diseñada produce la salida correcta",
+    "explanation": "El lote de datos de prueba es un conjunto de datos de entrada con sus salidas esperadas que se usa para verificar la solución mediante una Prueba de Escritorio. Permite comprobar si el programa funciona correctamente antes de darlo por terminado. Debe incluir valores normales, valores extremos y valores que comprueben aspectos especiales del programa.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 39,
+    "text": "¿Qué es una Prueba de Escritorio?",
+    "options": [
+      "Una prueba que se realiza en el escritorio del sistema operativo",
+      "Un test automático que ejecuta el compilador",
+      "Una prueba de rendimiento del programa",
+      "Una herramienta para verificar si el programa produce la salida deseada, siguiendo las instrucciones paso a paso con datos de prueba"
+    ],
+    "correctAnswer": "Una herramienta para verificar si el programa produce la salida deseada, siguiendo las instrucciones paso a paso con datos de prueba",
+    "explanation": "La Prueba de Escritorio es una herramienta manual que se usa para verificar si el programa produce la salida deseada. Se desarrolla una tabla con los valores que van tomando los datos de entrada y salida por cada instrucción de la solución. Se hace 'a mano', siguiendo el algoritmo paso a paso con los datos del lote de prueba, sin necesidad de ejecutarlo en una computadora.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 40,
+    "text": "En el paso 'Diseñar el algoritmo', ¿qué pregunta respondemos?",
+    "options": [
+      "¿Cómo voy a resolver el problema?",
+      "¿Qué quiero obtener?",
+      "¿Cuáles son los datos de entrada?",
+      "¿El resultado es correcto?"
+    ],
+    "correctAnswer": "¿Cómo voy a resolver el problema?",
+    "explanation": "En el paso de Analizar el problema nos preguntamos '¿Qué tengo que hacer?', mientras que en el paso de Diseñar el algoritmo nos preguntamos '¿Cómo lo voy a resolver?'. Es decir, aquí definimos cómo vamos a procesar los datos de entrada para obtener la salida esperada. Las herramientas disponibles para diseñar la solución son el pseudocódigo y el diagrama de flujo.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 41,
+    "text": "¿Cuál de estas herramientas es una representación GRÁFICA de un algoritmo?",
+    "options": [
+      "Diagrama de flujo (flowchart)",
+      "Pseudocódigo",
+      "Código fuente",
+      "Lote de datos de prueba"
+    ],
+    "correctAnswer": "Diagrama de flujo (flowchart)",
+    "explanation": "El diagrama de flujo (flowchart) es una representación gráfica de un algoritmo. Utiliza símbolos visuales (rectángulos, rombos, flechas, etc.) para representar las instrucciones y el flujo del programa. El pseudocódigo, en cambio, usa palabras en español para describir las instrucciones de forma textual. Ambas son herramientas para la etapa de diseño del algoritmo.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 42,
+    "text": "¿Qué es el pseudocódigo?",
+    "options": [
+      "Un lenguaje de programación de bajo nivel",
+      "El código que genera automáticamente el compilador",
+      "Un diagrama con símbolos gráficos",
+      "Una herramienta donde las instrucciones se escriben usando palabras en español"
+    ],
+    "correctAnswer": "Una herramienta donde las instrucciones se escriben usando palabras en español",
+    "explanation": "El pseudocódigo es una herramienta de diseño de algoritmos donde las instrucciones se escriben utilizando palabras en español (o el idioma natural del programador). No es un lenguaje de programación real, por lo que no puede ejecutarse directamente en una computadora. Sirve como puente entre la idea del algoritmo y el código real, siendo más fácil de leer y entender que el código fuente.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 43,
+    "text": "¿En qué consiste la codificación?",
+    "options": [
+      "En analizar el problema para encontrar los datos de entrada",
+      "En verificar que el programa no tenga errores",
+      "En diseñar el diagrama de flujo del algoritmo",
+      "En traducir la solución diseñada a un lenguaje de programación"
+    ],
+    "correctAnswer": "En traducir la solución diseñada a un lenguaje de programación",
+    "explanation": "La codificación es el paso donde se traduce la solución ya diseñada (en pseudocódigo o diagrama de flujo) a un lenguaje de programación concreto como C, Java o Python. Es importante destacar que el diseño de la solución es independiente del lenguaje, por lo que debería poder escribirse con igual facilidad en cualquier lenguaje de programación.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 44,
+    "text": "¿Qué es un lenguaje de programación?",
+    "options": [
+      "El lenguaje que usa la CPU para procesar datos internamente",
+      "Un programa que traduce código de alto nivel a código máquina",
+      "El idioma en que está escrita la documentación del software",
+      "Un conjunto de instrucciones que nos permiten crear programas a ser ejecutados por una computadora"
+    ],
+    "correctAnswer": "Un conjunto de instrucciones que nos permiten crear programas a ser ejecutados por una computadora",
+    "explanation": "Un lenguaje de programación es un conjunto de instrucciones (acciones u operaciones) que nos permiten crear programas a ser ejecutados por una computadora. Como todo lenguaje, tiene una parte sintáctica (cómo se escriben las sentencias) y una parte semántica (qué significan). Todo lenguaje de programación incluye instrucciones de entrada/salida, de cálculo y de control.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 45,
+    "text": "¿Cómo está compuesto el lenguaje máquina?",
+    "options": [
+      "Por palabras en inglés abreviadas",
+      "Por instrucciones similares al lenguaje natural humano",
+      "Por secuencias de 0s y 1s",
+      "Por símbolos matemáticos y fórmulas"
+    ],
+    "correctAnswer": "Por secuencias de 0s y 1s",
+    "explanation": "El lenguaje máquina es el lenguaje que entiende directamente la computadora sin necesidad de traducción. Sus instrucciones son secuencias de 0s (ceros) y 1s (unos), como 11110000 o 011100110. Son muy difíciles de recordar y manipular para los humanos, por eso surgieron los lenguajes de bajo y alto nivel como alternativas más amigables.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 46,
+    "text": "¿Cómo también se conocen a los lenguajes de bajo nivel?",
+    "options": [
+      "Ensambladores",
+      "Compiladores",
+      "Intérpretes",
+      "Scripts"
+    ],
+    "correctAnswer": "Ensambladores",
+    "explanation": "Los lenguajes de bajo nivel también son llamados ensambladores. Sus instrucciones están formadas por códigos nemotécnicos (abreviaturas de palabras inglesas), lo que los hace más comprensibles que el lenguaje máquina pero siguen siendo difíciles para humanos. Por ejemplo, en lugar de escribir '0010 0000 0010 1000', se puede escribir 'MOV R5, R6'. Son dependientes de la arquitectura de cada procesador.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 47,
+    "text": "¿Qué característica tienen los lenguajes de ALTO nivel respecto al procesador?",
+    "options": [
+      "Son dependientes del procesador",
+      "Solo funcionan en procesadores Intel",
+      "Son independientes del procesador",
+      "Requieren un procesador específico para compilar"
+    ],
+    "correctAnswer": "Son independientes del procesador",
+    "explanation": "A diferencia de los lenguajes de bajo nivel que son dependientes de la arquitectura del procesador, los lenguajes de alto nivel son independientes del procesador. Esto significa que un programa escrito en un lenguaje de alto nivel puede ejecutarse en distintos tipos de hardware. Sus instrucciones son similares al lenguaje natural humano. Ejemplos: C, C++, C#, Java, PHP, Python.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 48,
+    "text": "¿Qué programa se usa para traducir un lenguaje de alto nivel a lenguaje máquina?",
+    "options": [
+      "Un ensamblador (assembler)",
+      "Un intérprete de comandos",
+      "Un compilador",
+      "Un depurador (debugger)"
+    ],
+    "correctAnswer": "Un compilador",
+    "explanation": "Para traducir código escrito en un lenguaje de alto nivel a lenguaje máquina se usan programas llamados compiladores. Cada lenguaje tiene su propio compilador (C tiene el suyo, Java tiene el suyo, etc.). En cambio, para traducir lenguajes de bajo nivel a lenguaje máquina se usa un ensamblador (assembler).",
+    "category": "Programación 1"
+  },
+  {
+    "id": 49,
+    "text": "¿Cuáles son los dos grandes grupos en que se clasifican los lenguajes de programación?",
+    "options": [
+      "Lenguajes compilados y lenguajes interpretados",
+      "Lenguajes orientados a objetos y lenguajes funcionales",
+      "Lenguajes visuales y lenguajes textuales",
+      "Lenguajes de bajo nivel y lenguajes de alto nivel"
+    ],
+    "correctAnswer": "Lenguajes de bajo nivel y lenguajes de alto nivel",
+    "explanation": "Los lenguajes de programación se clasifican en dos grandes grupos: lenguajes de bajo nivel (como el ensamblador, más cercanos al hardware) y lenguajes de alto nivel (como C, Java, Python, más cercanos al lenguaje humano). El lenguaje máquina es la base de todo, pero no entra en ninguno de estos dos grupos ya que es el lenguaje nativo de la computadora.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 50,
+    "text": "¿Qué tipo de programación usa la instrucción 'goto' para controlar el flujo?",
+    "options": [
+      "Programación estructurada",
+      "Programación orientada a objetos",
+      "Programación lógica",
+      "Programación secuencial"
+    ],
+    "correctAnswer": "Programación secuencial",
+    "explanation": "La programación secuencial se basa en la construcción de programas cuyas sentencias se escriben y ejecutan de manera secuencial. Utiliza la instrucción 'goto' para realizar bifurcaciones (divisiones) en el flujo normal de ejecución. La programación estructurada, por el contrario, prohíbe el uso de 'goto' y usa estructuras de control definidas (secuencia, selección, repetición).",
+    "category": "Programación 1"
+  },
+  {
+    "id": 51,
+    "text": "¿En qué se basa la programación estructurada?",
+    "options": [
+      "En la modularidad: dividir el programa en módulos más pequeños con tareas específicas",
+      "En el uso de objetos que interactúan entre sí",
+      "En definir hechos y relaciones lógicas entre ellos",
+      "En la ejecución secuencial con instrucciones goto"
+    ],
+    "correctAnswer": "En la modularidad: dividir el programa en módulos más pequeños con tareas específicas",
+    "explanation": "La programación estructurada se basa principalmente en la modularidad. Esto significa dividir el programa en módulos más pequeños donde cada uno realiza una tarea específica. En otras palabras, divide el problema grande en problemas más pequeños para alcanzar soluciones más simples. Sus 3 reglas son: diseño modular, diseño descendente de cada módulo, y uso de las 3 estructuras de control básicas (sin goto).",
+    "category": "Programación 1"
+  },
+  {
+    "id": 52,
+    "text": "¿Cuáles son las 3 estructuras de control básicas de la programación estructurada?",
+    "options": [
+      "Secuencia, selección y repetición",
+      "Entrada, proceso y salida",
+      "Clase, objeto y método",
+      "Compilación, ejecución y depuración"
+    ],
+    "correctAnswer": "Secuencia, selección y repetición",
+    "explanation": "La programación estructurada utiliza 3 estructuras de control básicas: 1) Secuencia: las instrucciones se ejecutan una tras otra en orden. 2) Selección: permite tomar decisiones (if/else). 3) Repetición: permite ejecutar instrucciones varias veces (bucles). El uso de estas 3 estructuras elimina la necesidad del 'goto' y hace los programas más claros, fáciles de leer, escribir y mantener.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 53,
+    "text": "¿En qué se basa la Programación Orientada a Objetos (POO)?",
+    "options": [
+      "En la ejecución de instrucciones en forma secuencial",
+      "En definir hechos y reglas lógicas en una base de conocimiento",
+      "En dividir el programa en módulos con instrucciones goto",
+      "En el diseño y construcción de objetos que interactúan entre sí para resolver un problema"
+    ],
+    "correctAnswer": "En el diseño y construcción de objetos que interactúan entre sí para resolver un problema",
+    "explanation": "La Programación Orientada a Objetos (POO) guarda cierta analogía con la vida real. El desarrollo de software se basa en el diseño y construcción de objetos que interactúan entre sí para resolver el problema planteado. Cada objeto se compone de datos (atributos) y acciones (métodos) que manipulan esos datos. Es uno de los paradigmas de programación más usados hoy en día.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 54,
+    "text": "¿Cuál es la ventaja principal de la programación estructurada respecto a la mantenibilidad?",
+    "options": [
+      "Permite usar la instrucción goto libremente",
+      "Genera código máquina directamente sin compilar",
+      "Minimiza la complejidad, haciendo los programas más fáciles de escribir, leer y verificar",
+      "Permite crear objetos y clases reutilizables"
+    ],
+    "correctAnswer": "Minimiza la complejidad, haciendo los programas más fáciles de escribir, leer y verificar",
+    "explanation": "La programación estructurada utiliza un número limitado de estructuras de control que minimizan la complejidad de los programas y ayudan a reducir los errores. Esto hace que los programas sean más fáciles de escribir, leer y verificar, mejorando la mantenibilidad del código. En contraste, el uso descontrolado de 'goto' en la programación secuencial puede generar código muy difícil de seguir y mantener.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 55,
+    "text": "¿Qué tipo de dato corresponde a un solo símbolo, como una letra, dígito o signo?",
+    "options": [
+      "Caracter (Character)",
+      "Cadena (String)",
+      "Entero (Integer)",
+      "Lógico (Boolean)"
+    ],
+    "correctAnswer": "Caracter (Character)",
+    "explanation": "El tipo Caracter (Character) representa un solo símbolo, que puede ser una letra (a, b, c), un dígito (1, 2, 3) o un signo (+, -, @). Se diferencia de la Cadena (String) en que esta última puede contener múltiples caracteres formando palabras o frases. Por ejemplo, 'A' sería un Caracter, mientras que 'Alejandro' sería una Cadena.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 56,
+    "text": "¿Qué instrucciones básicas comparte todo lenguaje de programación?",
+    "options": [
+      "Instrucciones de diseño, desarrollo y despliegue",
+      "Instrucciones de compilación, enlace y ejecución",
+      "Instrucciones de entrada/salida, de cálculo y de control",
+      "Instrucciones de clase, objeto y herencia"
+    ],
+    "correctAnswer": "Instrucciones de entrada/salida, de cálculo y de control",
+    "explanation": "Todo lenguaje de programación posee un conjunto básico de instrucciones comunes: 1) Instrucciones de entrada/salida: permiten la transferencia de datos desde y hacia la computadora. 2) Instrucciones de cálculo: permiten realizar operaciones aritméticas. 3) Instrucciones de control: permiten modificar la secuencia de ejecución del programa.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 57,
+    "text": "¿En qué se basa la programación lógica?",
+    "options": [
+      "En dividir el programa en módulos pequeños y reutilizables",
+      "En construir objetos que simulan entidades del mundo real",
+      "En definir hechos y relaciones entre ellos para responder preguntas mediante razonamiento lógico",
+      "En ejecutar instrucciones de forma secuencial usando goto"
+    ],
+    "correctAnswer": "En definir hechos y relaciones entre ellos para responder preguntas mediante razonamiento lógico",
+    "explanation": "La programación lógica es un paradigma donde se definen hechos y relaciones entre los mismos, conformando una 'base de conocimiento' del programa. Usa el principio de razonamiento lógico para responder preguntas. Se basa en la lógica formal y en el cálculo de predicados de primer orden. Un ejemplo conocido de lenguaje de programación lógica es Prolog.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 58,
+    "text": "¿Cómo se llama la técnica de diseño de la programación estructurada donde se parte del problema general y se va dividiendo en módulos más pequeños?",
+    "options": [
+      "Diseño ascendente (bottom-up)",
+      "Diseño descendente (top-down)",
+      "Diseño circular",
+      "Diseño paralelo"
+    ],
+    "correctAnswer": "Diseño descendente (top-down)",
+    "explanation": "El diseño descendente o top-down es una de las 3 reglas fundamentales de la programación estructurada. Consiste en partir del problema general (el módulo principal) e ir dividiéndolo en módulos más pequeños, y estos a su vez en submódulos, formando una estructura de árbol. Por ejemplo: Módulo A → Submódulo A1 y A2. Esta técnica hace que los problemas complejos sean más fáciles de resolver al dividirlos en partes más simples y manejables.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 59,
+    "text": "Según la presentación, ¿cuáles son las 3 reglas fundamentales de la Programación Estructurada?",
+    "options": [
+      "Compilar, ejecutar y depurar",
+      "Diseño modular, diseño descendente (top-down) y uso de Secuencia, Selección y Repetición",
+      "Definir objetos, atributos y métodos",
+      "Entrada, proceso y salida"
+    ],
+    "correctAnswer": "Diseño modular, diseño descendente (top-down) y uso de Secuencia, Selección y Repetición",
+    "explanation": "Las 3 reglas fundamentales de la Programación Estructurada son: 1) Diseño modular: el programa se divide en módulos con tareas específicas. 2) Diseño descendente (top-down): se parte del problema general y se va descomponiendo hacia abajo en partes más pequeñas. 3) Uso de las 3 estructuras de control: Secuencia, Selección y Repetición, quedando prohibido el uso de la instrucción 'goto'. Estas reglas minimizan la complejidad, reducen errores y mejoran la mantenibilidad del código.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 60,
+    "text": "¿Cuál es la idea central sobre qué significa realmente programar, más allá del lenguaje o paradigma que se use?",
+    "options": [
+      "Aprender a comunicarse con la máquina en su propio lenguaje",
+      "Escribir la mayor cantidad de líneas de código posible",
+      "Organizar nuestro pensamiento lógico para que la máquina pueda ejecutar nuestra solución",
+      "Memorizar la sintaxis de un lenguaje de programación"
+    ],
+    "correctAnswer": "Organizar nuestro pensamiento lógico para que la máquina pueda ejecutar nuestra solución",
+    "explanation": "Independientemente del lenguaje o paradigma que se use, programar no se trata de 'entender a la máquina', sino de organizar nuestro propio pensamiento lógico de forma clara y estructurada para que la máquina pueda ejecutar nuestra solución. Esto refuerza por qué es tan importante el análisis y el diseño del algoritmo ANTES de escribir código: si el pensamiento está bien organizado, el lenguaje es solo un detalle.",
+    "category": "Programación 1"
+  },
+  {
+    "id": 61,
+    "text": "¿Cómo se define un sistema?",
+    "options": [
+      "Un conjunto ordenado de componentes relacionados entre sí, con estructura, composición y entorno particular",
+      "Un programa de computadora que gestiona recursos",
+      "Un grupo de personas trabajando hacia una meta",
+      "Una herramienta de software para organizar datos"
+    ],
+    "correctAnswer": "Un conjunto ordenado de componentes relacionados entre sí, con estructura, composición y entorno particular",
+    "explanation": "Un sistema es una unidad cuyos elementos interaccionan juntos y simultáneamente, afectándose entre sí para operar hacia una meta común.\n\nTiene tres características clave:\n\n1) Es percibido como una identidad que lo distingue de lo que lo rodea.\n2) Mantiene esa identidad a lo largo del tiempo y bajo entornos cambiantes.\n3) Sus componentes están ordenados y relacionados, ya sean materiales o conceptuales.\n\nEjemplo en programación: una aplicación web es un sistema — tiene base de datos, backend y frontend, todos relacionados y trabajando hacia el mismo objetivo.",
+    "category": "Organizacion empresarial"
+  },
+  {
+    "id": 62,
+    "text": "¿Qué estudia la Organizacion empresarial?",
+    "options": [
+      "Solo los sistemas informáticos y de software",
+      "Los sistemas empresariales y su contabilidad",
+      "Los sistemas biológicos del cuerpo humano",
+      "Los sistemas en general, desde una perspectiva interdisciplinaria que abarca distintas disciplinas"
+    ],
+    "correctAnswer": "Los sistemas en general, desde una perspectiva interdisciplinaria que abarca distintas disciplinas",
+    "explanation": "La Organizacion empresarial (TGS) es el estudio de los sistemas en general desde una perspectiva interdisciplinaria, lo que significa que sus principios aplican a múltiples campos del saber humano.\n\nEsto incluye:\n- Biología (sistema circulatorio, sistema nervioso)\n- Sociología (sistemas sociales)\n- Administración de empresas (sistemas organizacionales)\n- Informática (sistemas de software, bases de datos)\n- Física (sistema solar, sistemas termodinámicos)\n\nLa idea central es que todos los sistemas, sin importar su naturaleza, comparten principios comunes como entradas, salidas, procesos y retroalimentación.",
+    "category": "Organizacion empresarial"
+  },
+  {
+    "id": 63,
+    "text": "¿Cuál de los siguientes NO es un componente básico de un sistema según la Teoría de Sistemas?",
+    "options": [
+      "Entradas (inputs)",
+      "Retroalimentación",
+      "Medio ambiente",
+      "Presupuesto financiero"
+    ],
+    "correctAnswer": "Presupuesto financiero",
+    "explanation": "Según la Teoría de Sistemas, los componentes básicos de todo sistema son:\n\n1) Entradas, insumos o inputs: información, energía o materia que ingresa al sistema desde afuera.\n2) Salidas, productos u outputs: lo que el sistema produce y envía al exterior.\n3) Transformadores, procesadores o throughput: mecanismos que convierten entradas en salidas.\n4) Retroalimentación: cuando el sistema convierte sus salidas en nuevas entradas (feedback).\n5) Medio ambiente: todo lo que rodea al sistema y existe fuera de él.\n\nEl presupuesto financiero es un concepto contable/empresarial, no un componente estructural de un sistema en la Organizacion empresarial.",
+    "category": "Organizacion empresarial"
+  },
+  {
+    "id": 64,
+    "text": "En la Teoría de Sistemas, ¿qué es la retroalimentación (feedback)?",
+    "options": [
+      "Aquellos casos en que el sistema convierte sus salidas en entradas",
+      "La información que entra al sistema desde el exterior",
+      "El proceso de transformación de datos en información",
+      "La comunicación entre distintos departamentos de una empresa"
+    ],
+    "correctAnswer": "Aquellos casos en que el sistema convierte sus salidas en entradas",
+    "explanation": "La retroalimentación o feedback es el mecanismo por el cual las salidas de un sistema se convierten en nuevas entradas, creando un ciclo de mejora o ajuste continuo.\n\nEjemplos concretos:\n\n- En programación: cuando una función retorna un valor que luego se usa como parámetro de otra función.\n- En una app: el usuario interactúa (output del sistema), y esa interacción genera nuevos eventos que el sistema procesa (nueva entrada).\n- En una empresa: los resultados de ventas (output) alimentan las decisiones de compra del mes siguiente (nueva entrada).\n\nLa retroalimentación es clave para que los sistemas se adapten y corrijan errores con el tiempo.",
+    "category": "Organizacion empresarial"
+  },
+  {
+    "id": 65,
+    "text": "¿Qué tipo de sistema comparte información libremente con su medio ambiente?",
+    "options": [
+      "Sistema cerrado",
+      "Sistema semicerrado",
+      "Sistema abierto",
+      "Sistema conceptual"
+    ],
+    "correctAnswer": "Sistema abierto",
+    "explanation": "Los sistemas se clasifican según su relación con el entorno en tres tipos:\n\n1) Sistemas abiertos: comparten información libremente con su medio ambiente. Están en constante intercambio con el exterior. Ejemplo: una empresa que recibe insumos, procesa y vende productos al mercado.\n\n2) Sistemas cerrados: no comparten información de ningún tipo con su medio ambiente. Son siempre sistemas ideales (en la práctica no existen sistemas 100% cerrados).\n\n3) Sistemas semiabiertos o semicerrados: comparten la menor información posible con su entorno, sin llegar a ser completamente cerrados.\n\nEn programación: una API pública es un sistema abierto; una función privada encapsulada dentro de una clase sería más cercana a un sistema cerrado.",
+    "category": "Organizacion empresarial"
+  },
+  {
+    "id": 66,
+    "text": "¿Para que un conjunto de partes sea considerado un sistema, qué condición debe cumplirse?",
+    "options": [
+      "Debe tener al menos 10 componentes",
+      "Debe estar registrado legalmente como organización",
+      "Al modificar una parte, se deben modificar también las demás, generando patrones predecibles",
+      "Debe tener una interfaz gráfica de usuario"
+    ],
+    "correctAnswer": "Al modificar una parte, se deben modificar también las demás, generando patrones predecibles",
+    "explanation": "Para que algo sea un sistema, no alcanza con tener muchas partes. La condición fundamental es la interdependencia: cuando una parte cambia, las demás también se ven afectadas, generando patrones de comportamiento predecibles.\n\nEsto es lo que diferencia un sistema de una simple colección de objetos:\n- Una pila de ladrillos NO es un sistema (cambiar uno no afecta a los demás).\n- Un edificio SÍ es un sistema (sacar una columna estructural afecta a todo).\n\nEn programación esto se llama 'acoplamiento': en un sistema bien diseñado, los componentes están relacionados de manera que los cambios tienen efectos predecibles y controlados en el resto del sistema.",
+    "category": "Organizacion empresarial"
+  },
+  {
+    "id": 67,
+    "text": "¿Cuál de los siguientes es un ejemplo de sistema conceptual?",
+    "options": [
+      "El sistema circulatorio humano",
+      "El sistema solar",
+      "Un lenguaje (como el español)",
+      "Una computadora"
+    ],
+    "correctAnswer": "Un lenguaje (como el español)",
+    "explanation": "Los sistemas pueden clasificarse según el tipo de elementos que los componen:\n\n1) Sistemas conceptuales: sus elementos son conceptos, ideas o símbolos abstractos. Un lenguaje es el ejemplo clásico — está compuesto por signos, sonidos y reglas gramaticales que permiten crear significados complejos.\n\n2) Sistemas de objetos: sus elementos son cosas físicas. Una computadora es un sistema de objetos (CPU, memoria, disco, etc.).\n\n3) Sistemas mixtos (conceptos + objetos + sujetos): como una empresa o un sistema hombre-máquina.\n\nEn informática, un lenguaje de programación como Python o Java también es un sistema conceptual: tiene reglas sintácticas, palabras reservadas y semántica que forman un sistema coherente.",
+    "category": "Organizacion empresarial"
+  },
+  {
+    "id": 68,
+    "text": "¿Qué son los subsistemas?",
+    "options": [
+      "Sistemas más pequeños en los que se descompone un sistema mayor",
+      "Sistemas externos que compiten con el sistema principal",
+      "Las salidas o outputs de un sistema",
+      "Los errores o fallas dentro de un sistema"
+    ],
+    "correctAnswer": "Sistemas más pequeños en los que se descompone un sistema mayor",
+    "explanation": "Un subsistema es un sistema dentro de otro sistema. Cuando un sistema es suficientemente grande y complejo, se descompone en partes más pequeñas llamadas subsistemas, cada una con su propia función específica.\n\nEjemplo empresarial: una empresa (sistema) se puede dividir en:\n- Subsistema de ventas\n- Subsistema de recursos humanos\n- Subsistema de información contable\n- Subsistema de producción\n\nEjemplo en programación: una aplicación (sistema) se divide en módulos o microservicios (subsistemas), como módulo de autenticación, módulo de pagos, módulo de notificaciones.\n\nLa idea clave es que los subsistemas trabajan coordinadamente para que el sistema mayor funcione.",
+    "category": "Organizacion empresarial"
+  },
+  {
+    "id": 69,
+    "text": "¿Qué representa la 'frontera' de un sistema?",
+    "options": [
+      "El límite geográfico de una empresa",
+      "La cantidad máxima de datos que puede procesar un sistema",
+      "El presupuesto máximo asignado al sistema",
+      "El espacio que delimita los elementos del sistema; lo que queda afuera es el ambiente o metasistema"
+    ],
+    "correctAnswer": "El espacio que delimita los elementos del sistema; lo que queda afuera es el ambiente o metasistema",
+    "explanation": "La frontera de un sistema es el límite (físico o conceptual) que separa lo que pertenece al sistema de lo que es externo a él.\n\nSu importancia radica en que:\n- Todo lo que está DENTRO de la frontera está bajo el control del observador/diseñador.\n- Todo lo que está AFUERA (el contexto o ambiente) no se puede controlar y actúa como perturbación externa.\n\nLos flujos que cruzan la frontera desde afuera hacia adentro son las ENTRADAS, y los que salen desde adentro hacia afuera son las SALIDAS.\n\nEn programación: la frontera de un módulo o clase define qué es público (interfaz) y qué es privado (implementación interna). Lo que queda afuera son dependencias externas que no podés controlar directamente.",
+    "category": "Organizacion empresarial"
+  },
+  {
+    "id": 70,
+    "text": "¿Cuál es la diferencia entre el enfoque sistémico y el enfoque analítico?",
+    "options": [
+      "El sistémico usa tecnología y el analítico usa papel",
+      "El sistémico es más antiguo y el analítico es moderno",
+      "El sistémico se centra en la percepción global y modifica variables en simultáneo; el analítico se centra en detalles y modifica una variable a la vez",
+      "No hay diferencia, son términos sinónimos"
+    ],
+    "correctAnswer": "El sistémico se centra en la percepción global y modifica variables en simultáneo; el analítico se centra en detalles y modifica una variable a la vez",
+    "explanation": "Son dos formas complementarias de analizar una organización o sistema:\n\nEnfoque Sistémico:\n- Destaca las interacciones entre elementos.\n- Se centra en la percepción global (ve el bosque completo).\n- Modifica grupos de variables en forma simultánea.\n- Es el más útil para entender organizaciones como sistemas complejos.\n\nEnfoque Analítico:\n- Se basa en cada elemento en particular.\n- Se centra en la precisión de los detalles (ve cada árbol).\n- Modifica una variable a la vez.\n\nEn programación: el enfoque analítico es como hacer unit testing (probar una función aislada); el enfoque sistémico es como hacer integration testing (probar cómo interactúan todos los módulos juntos).",
+    "category": "Organizacion empresarial"
+  },
+  {
+    "id": 71,
+    "text": "¿Cuáles son las tres etapas que cumple todo sistema?",
+    "options": [
+      "Planificación, ejecución y control",
+      "Análisis, diseño e implementación",
+      "Entradas (inputs), proceso y salidas (outputs)",
+      "Compras, ventas y cobros"
+    ],
+    "correctAnswer": "Entradas (inputs), proceso y salidas (outputs)",
+    "explanation": "Todo sistema, sin importar su naturaleza, cumple estas tres etapas fundamentales:\n\n1) Entradas o Inputs: son los datos, recursos o elementos con los que opera el sistema. Provienen del exterior.\n\n2) Proceso: es la transformación de esos datos o recursos. Es lo que el sistema 'hace' internamente.\n\n3) Salidas u Outputs: son los resultados obtenidos tras el proceso, que generalmente salen al exterior.\n\nEjemplo del PDF - Una orquesta:\n- Input: la partitura\n- Proceso: la ejecución de los instrumentos\n- Output: la melodía\n\nEjemplo en programación:\n- Input: datos ingresados por el usuario\n- Proceso: algoritmo que los procesa\n- Output: resultado mostrado en pantalla",
+    "category": "Organizacion empresarial"
+  },
+  {
+    "id": 72,
+    "text": "En el ejemplo de la orquesta como sistema, ¿qué representa el OUTPUT?",
+    "options": [
+      "La partitura",
+      "Los músicos",
+      "La melodía resultante",
+      "El director de orquesta"
+    ],
+    "correctAnswer": "La melodía resultante",
+    "explanation": "El ejemplo de la orquesta ilustra perfectamente el modelo Input-Proceso-Output:\n\n- Input (entrada): la partitura — es el dato o recurso inicial con el que opera el sistema.\n- Proceso (transformación): la ejecución de los instrumentos — es la actividad que transforma la entrada.\n- Output (salida): la melodía — es el resultado final que produce el sistema.\n\nAdemás, este ejemplo muestra la interdependencia del sistema: si un músico desafina, toda la pieza musical se ve afectada. Esto ilustra que en un sistema, las partes no funcionan de forma aislada — el fallo de una impacta en el resultado total.\n\nEsta misma lógica aplica a cualquier sistema de software: si una parte del código falla, puede afectar el resultado final de toda la aplicación.",
+    "category": "Organizacion empresarial"
+  },
+  {
+    "id": 73,
+    "text": "¿Qué es un Sistema de Información?",
+    "options": [
+      "Una unidad compleja de elementos humanos, materiales y tecnológicos que recopilan, ordenan y transforman datos en información útil para la toma de decisiones",
+      "Un programa de antivirus para proteger datos",
+      "Un archivo Excel con los datos de una empresa",
+      "El conjunto de leyes que regulan el uso de datos en una empresa"
+    ],
+    "correctAnswer": "Una unidad compleja de elementos humanos, materiales y tecnológicos que recopilan, ordenan y transforman datos en información útil para la toma de decisiones",
+    "explanation": "Un Sistema de Información es una combinación de personas, tecnología y procesos que trabajan juntos para recopilar datos, procesarlos y convertirlos en información útil que ayude a la organización a tomar decisiones correctas.\n\nSus datos pueden provenir de dos fuentes:\n\na) Del exterior: encuestas, estadísticas, noticias, relación con bancos o el gobierno (AFIP, etc.).\nb) Del interior: documentos comerciales, registros contables, libros de comercio.\n\nEn programación, cuando desarrollás una aplicación de gestión para una empresa, básicamente estás construyendo un Sistema de Información: recibe datos (inputs), los procesa y genera reportes o información útil (outputs) para que la empresa tome decisiones.",
+    "category": "Organizacion empresarial"
+  },
+  {
+    "id": 74,
+    "text": "¿Cuáles son las cuatro operaciones básicas de una empresa que impulsan el Organizacion empresarial?",
+    "options": [
+      "Planificación, organización, dirección y control",
+      "Producción, distribución, marketing y finanzas",
+      "Análisis, diseño, desarrollo y mantenimiento",
+      "Compras, ventas, pagos y cobros"
+    ],
+    "correctAnswer": "Compras, ventas, pagos y cobros",
+    "explanation": "El Organizacion empresarial de una empresa gira en torno a cuatro operaciones básicas:\n\n1) Compras: adquisición de insumos, materiales o servicios.\n2) Ventas: entrega de productos o servicios a cambio de dinero.\n3) Pagos: salida de dinero para cubrir obligaciones (proveedores, sueldos, impuestos).\n4) Cobros: entrada de dinero por las ventas realizadas.\n\nCada una de estas operaciones genera documentos comerciales (facturas, recibos, remitos) que son los datos de entrada (inputs) del sistema contable. El proceso los registra, y las salidas (outputs) son los Estados Contables e informes que permiten conocer la situación de la empresa.\n\nEn programación: si alguna vez construís un sistema de gestión para una PyME, estas cuatro operaciones serán las entidades principales de tu base de datos.",
+    "category": "Organizacion empresarial"
+  },
+  {
+    "id": 75,
+    "text": "¿Qué es la 'información' según la Teoría de Sistemas?",
+    "options": [
+      "Cualquier dato almacenado en una base de datos",
+      "Los documentos legales de una empresa",
+      "El conjunto organizado de datos procesados que constituyen un mensaje y cambian el estado de conocimiento del sistema",
+      "Los archivos digitales almacenados en un servidor"
+    ],
+    "correctAnswer": "El conjunto organizado de datos procesados que constituyen un mensaje y cambian el estado de conocimiento del sistema",
+    "explanation": "Hay una diferencia importante entre DATO e INFORMACIÓN:\n\n- Dato: es un valor crudo, sin contexto. Por ejemplo: '5000'.\n- Información: es ese dato procesado y organizado que tiene significado y cambia el conocimiento de quien lo recibe. Por ejemplo: 'Las ventas de enero fueron $5000, un 20% más que en diciembre'.\n\nLa información es valiosa porque reduce la incertidumbre: cuanta más información tiene un sistema, mayor es su nivel de organización y menor su incertidumbre para tomar decisiones.\n\nEn programación: los datos son los registros de tu base de datos; la información es lo que generás cuando los procesás y presentás de manera útil al usuario (reportes, gráficos, alertas).",
+    "category": "Organizacion empresarial"
+  },
+  {
+    "id": 76,
+    "text": "¿Cuál de las siguientes es una cualidad de la información de calidad?",
+    "options": [
+      "Que sea oportuna (a tiempo), confiable (veraz) y clara (entendible)",
+      "Que sea lo más extensa y detallada posible",
+      "Que provenga exclusivamente de fuentes externas",
+      "Que sea generada únicamente por sistemas automatizados"
+    ],
+    "correctAnswer": "Que sea oportuna (a tiempo), confiable (veraz) y clara (entendible)",
+    "explanation": "Para que la información sea realmente útil en una organización, debe cumplir con diez cualidades:\n\n1) Útil: que sirva para alcanzar los objetivos.\n2) Confiable: veraz, que refleje la realidad.\n3) Íntegra: completa, sin omisiones importantes.\n4) Representativa: esencial y aproximada a la realidad.\n5) Prudente: sensata y medida.\n6) Objetiva: imparcial, sin sesgos.\n7) Verificable: comprobable por terceros.\n8) Oportuna: disponible en el momento que se necesita.\n9) Clara: entendible para quien la recibe.\n10) Comparable: que pueda contrastarse con información similar.\n\nEn programación, estas cualidades aplican directamente al diseño de reportes y dashboards: un buen reporte debe ser claro, oportuno, confiable y comparable.",
+    "category": "Organizacion empresarial"
+  },
+  {
+    "id": 77,
+    "text": "¿Qué diferencia hay entre normas legales y normas profesionales en el contexto empresarial argentino?",
+    "options": [
+      "Las normas legales provienen del Estado (leyes, organismos como IGJ, BCRA); las profesionales surgen de organismos de profesionales como el Consejo de Ciencias Económicas",
+      "Las legales son más modernas y las profesionales son antiguas",
+      "Las legales aplican solo a grandes empresas y las profesionales a pequeñas",
+      "No existe diferencia, ambas son obligatorias por igual"
+    ],
+    "correctAnswer": "Las normas legales provienen del Estado (leyes, organismos como IGJ, BCRA); las profesionales surgen de organismos de profesionales como el Consejo de Ciencias Económicas",
+    "explanation": "En Argentina, el sistema normativo que regula la información contable de las empresas tiene dos grandes fuentes:\n\nNormas Legales — provienen del Estado:\n- Código de Comercio\n- Ley de Sociedades Comerciales N° 19.550\n- Inspección General de Justicia (IGJ)\n- Banco Central de la República Argentina (BCRA)\n- Comisión Nacional de Valores\n\nNormas Profesionales — surgen de organismos profesionales:\n- Consejo Profesional de Ciencias Económicas\n- Federación Argentina de Consejos Profesionales de Ciencias Económicas (FACPCE)\n- Colegio de Graduados en Ciencias Económicas\nSus criterios técnicos se llaman Resoluciones Técnicas (RT) y se publican en el Boletín Oficial.\n\nAmbas obligan a las empresas a preparar Estados Contables periódicos para informar a inversores, bancos y organismos como AFIP.",
+    "category": "Organizacion empresarial"
+  },
+  {
+    "id": 78,
+    "text": "¿Qué son los Estados Contables?",
+    "options": [
+      "Los contratos firmados entre una empresa y sus empleados",
+      "Las facturas emitidas por una empresa durante un período",
+      "Informes periódicos que reflejan la situación patrimonial, económica y financiera de una empresa",
+      "Los reglamentos internos de una organización"
+    ],
+    "correctAnswer": "Informes periódicos que reflejan la situación patrimonial, económica y financiera de una empresa",
+    "explanation": "Los Estados Contables son los outputs (salidas) del Organizacion empresarial. Son informes periódicos que reflejan tres situaciones de la empresa:\n\n1) Situación Patrimonial: bienes propios (activos), derechos a cobrar y deudas (pasivos). Responde a '¿qué tiene y qué debe la empresa?'\n\n2) Situación Económica: pérdidas y ganancias del período. Responde a '¿ganó o perdió dinero la empresa?'\n\n3) Situación Financiera: pagos y cobranzas. Responde a '¿cómo es el flujo de efectivo de la empresa?'\n\nEstos informes son obligatorios por ley y deben presentarse ante inversores, bancos y organismos como AFIP-DGI para que conozcan la realidad de la empresa.\n\nEn términos de sistemas: los documentos comerciales son los inputs, la contabilidad es el proceso, y los Estados Contables son los outputs.",
+    "category": "Organizacion empresarial"
+  },
+  {
+    "id": 79,
+    "text": "Si una empresa crece y se vuelve más compleja, ¿qué sucede con su sistema de información?",
+    "options": [
+      "El sistema de información desaparece y se reemplaza por uno nuevo",
+      "Se simplifica para que sea más fácil de manejar",
+      "Se descompone en subsistemas, donde cada uno cumple una función específica",
+      "Se fusiona con el sistema de información de otras empresas"
+    ],
+    "correctAnswer": "Se descompone en subsistemas, donde cada uno cumple una función específica",
+    "explanation": "A medida que una organización crece, su sistema de información se vuelve más complejo y necesita dividirse en subsistemas especializados. Cada organización tendrá los subsistemas que considere más convenientes según sus necesidades.\n\nPor ejemplo, el sistema de información de una empresa grande puede tener:\n- Subsistema de información contable\n- Subsistema de recursos humanos\n- Subsistema de logística\n- Subsistema de ventas\n- Subsistema de atención al cliente\n\nEn programación esto se llama arquitectura modular o de microservicios: en lugar de tener un único programa monolítico, dividís la aplicación en módulos o servicios independientes, cada uno con su responsabilidad específica. Esto hace el sistema más mantenible, escalable y fácil de depurar.",
+    "category": "Organizacion empresarial"
+  },
+  {
+    "id": 80,
+    "text": "¿Cuál de los siguientes es un ejemplo de sistema CERRADO?",
+    "options": [
+      "Una empresa que compra insumos y vende productos al mercado",
+      "Una aplicación conectada a internet que consume APIs externas",
+      "Un termo que mantiene la temperatura interna sin intercambio con el exterior (sistema ideal)",
+      "Una red social que recibe publicaciones de usuarios"
+    ],
+    "correctAnswer": "Un termo que mantiene la temperatura interna sin intercambio con el exterior (sistema ideal)",
+    "explanation": "Un sistema cerrado es aquel que no realiza intercambios de ningún tipo con su entorno. Es importante aclarar que los sistemas perfectamente cerrados son ideales — en la práctica, siempre hay algún nivel de intercambio con el exterior.\n\nEl termo es el ejemplo más cercano a un sistema cerrado en la vida real: su material aislante minimiza la pérdida de calor, manteniendo la energía calórica dentro del sistema con la menor interacción posible con el exterior.\n\nContraste con sistemas abiertos:\n- Una empresa es un sistema abierto: recibe insumos del mercado, procesa y devuelve productos. Sin este intercambio, no podría sobrevivir.\n- Una app conectada a internet es abierta: consume datos externos y envía datos hacia afuera.\n\nEn programación, un módulo completamente encapsulado sin dependencias externas sería la aproximación más cercana a un sistema cerrado.",
+    "category": "Organizacion empresarial"
+  },
+  {
+    "id": 81,
+    "text": "¿Cuanto es 1 + 1?",
+    "options": [
+      "infinito",
+      "2",
+      "1.1",
+      "11"
+    ],
+    "correctAnswer": "2",
+    "explanation": "Porque si, Abrazo!",
+    "category": "Matematica"
+  }
+]
